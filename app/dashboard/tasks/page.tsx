@@ -1,0 +1,2 @@
+import { prisma } from '@/lib/prisma';
+export default async function Tasks(){ const tasks=await prisma.task.findMany({include:{project:true,assignedUser:true},orderBy:{dueDate:'asc'}}); return <div className='p-6'><h1 className='mb-4 text-2xl font-semibold'>Tasks</h1><div className='grid gap-3'>{tasks.map(t=><div key={t.id} className='rounded border p-3'><div className='font-medium'>{t.title}</div><div className='text-sm text-slate-400'>{t.project.name} • {t.status} • {t.priority}</div></div>)}</div></div>; }

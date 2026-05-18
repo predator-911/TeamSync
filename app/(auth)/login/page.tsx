@@ -1,0 +1,3 @@
+'use client';
+import { signIn } from 'next-auth/react'; import { useForm } from 'react-hook-form';
+export default function Login(){ const {register,handleSubmit}=useForm<{email:string;password:string}>(); return <div className='mx-auto mt-24 max-w-md rounded-xl border p-6'><h1 className='mb-4 text-2xl font-semibold'>TaskForge Login</h1><form className='space-y-3' onSubmit={handleSubmit(async(v)=>{await signIn('credentials',{...v,callbackUrl:'/dashboard'});})}><input className='w-full rounded bg-slate-900 p-2' placeholder='Email' {...register('email')} /><input type='password' className='w-full rounded bg-slate-900 p-2' placeholder='Password' {...register('password')} /><button className='w-full rounded bg-blue-600 p-2'>Sign in</button></form></div>; }
